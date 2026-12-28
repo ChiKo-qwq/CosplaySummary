@@ -404,6 +404,7 @@ function footer(){
  line(54,1276,1026,1276,ink,1.5);
  textLine(nextYear(),54,1330,51,{font:serifNum,weight:400,tracking:.8,width:152});
  textLine(localValue('future'),55,1381,key==='en'?30:26,{font:f.serif,weight:650,tracking:key==='en'?.3:2.5,width:165});
+ textLine(t('credit'),54,H-26,18,{weight:450,color:'#747672',tracking:.4,width:169});
  const labelX=255,start=key==='ja'?496:key==='en'?455:437;
  function out(label,val,y){
   textLine(label,labelX,y,23,{weight:500,width:start-labelX-20});
@@ -463,6 +464,7 @@ let frame=0;
 function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
 const strings={
  brand:['年度 COS 总结','コスプレ総まとめ','Cosplay Recap'],
+ credit:['制作者为chiko','制作 chiko','Made by chiko'],
  lang:['语言','言語','Language'],
  format:['海报版式','レイアウト','Poster layout'],
  nine:['9 图完整版','9枚版','9 photos'],
@@ -690,7 +692,7 @@ function makeZones(){
   number.textContent=String(i+1).padStart(2,'0');label.textContent=name||t('slot',i+1);
   item.append(number,label);item.onclick=()=>openText('label',i);$('captionList').append(item);
  });
- field('future',36,1278,193,151,localValue('future')||t('future'));
+ field('future',36,1278,193,123,localValue('future')||t('future'));
  const start=jp?495:state.layout==='en'?452:436;
  field('roleLabel',231,1281,start-231,66,localValue('roleLabel')||t('field'));
  field('role',start,1281,1041-start,66,localValue('roleLabel')||texts[state.layout].role);
