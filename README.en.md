@@ -13,7 +13,7 @@ Download [index.html](./index.html) and open it in a browser on your phone or co
 1. **Enter your year and name.** Enter a four-digit year. The “Next Year” section updates automatically.
 2. **Add your photos.** Tap an empty square or choose **Add photos** to select several at once. Tap a photo to drag it into position, pinch to zoom, rotate it, or swap it with another photo.
 3. **Edit the text.** Tap the poster title or any caption to rewrite it. **Reset to default** restores just the heading you’re editing. You can also change the prompts under “Next Year.”
-4. **Export your poster.** Choose **Export PNG** for a 2160 × 2880 px portrait image. Choose **Export transparent frame** to place your photos behind the frame in another editor.
+4. **Save your poster.** Choose **Share** below the poster, then **Save PNG** for a 2160 × 2880 px portrait image. Choose **Export transparent frame** to place your photos behind the frame in another editor.
 
 ## Default captions
 
@@ -28,14 +28,16 @@ Choose **中文**, **日本語**, or **English** at the top of the editor. Your 
 
 To share the hosted editor in a specific language, add `?lang=zh` for Chinese, `?lang=ja` for Japanese, or `?lang=en` for English to the end of the site URL.
 
-## Share on X
+## Share on X or QQ
 
-With no photos added, **Share template on X** opens a post with the year and a link to the blank template in your selected language. Add a photo to switch to **Share poster on X**.
+After adding photos, choose **Share** below the poster, then **Share on X** or **Share to QQ**.
 
-- **Phone** — Choose X in the share sheet. If X is missing, return to the editor, tap **Use web**, save your poster and attach it on X.
-- **Computer** — If your browser allows it, the editor copies your poster and opens X. Paste it with `Ctrl+V` or `⌘V`. If the clipboard or pop-up is blocked, use **Save poster** and **Open X**.
+- **Phone** — Choose X or QQ in the share sheet and review the poster before posting or sending.
+- **Computer** — If your browser allows it, the editor copies your poster. Choosing X also opens the post composer. For QQ, open the chat yourself. Paste the poster with `Ctrl+V` or `⌘V`.
 
-Check the photos, name and text visible on the poster before you publish on X. The editor never posts automatically.
+If the app is missing or your browser blocks sharing, choose **Save PNG** and attach the image manually.
+
+Before you add photos, you can share a link to the blank template in your selected language. X prefills the year and link. For QQ, use your phone’s share sheet or copy the link into a chat.
 
 ## Drafts and privacy
 

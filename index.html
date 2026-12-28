@@ -34,8 +34,8 @@ nav{padding:3px;background:#f0f0ee;border-radius:10px}
 nav button{height:34px;min-width:73px;font-size:13px;color:#696969;padding:0 12px;border-radius:7px;flex:1}
 nav button[aria-pressed=true]{background:white;color:#141414;box-shadow:0 1px 3px #0002}
 main{display:grid;grid-template-columns:minmax(0,1fr) 355px;align-items:start;max-width:1240px;margin:0 auto;gap:clamp(26px,4vw,70px);padding:26px 4vw calc(30px + env(safe-area-inset-bottom,0px))}
-.studio{min-width:0;display:flex;flex-direction:column;align-items:center;position:sticky;top:20px}
-.board{background:white;box-shadow:0 0 0 1px #0001,0 3px 4px #00000005,0 10px 30px #2525200e;position:relative;width:min(100%,max(410px,calc((100vh - 177px)*.75)),735px);aspect-ratio:3/4}
+.studio{--poster-width:min(100%,max(380px,calc((100vh - 228px)*.75)),735px);min-width:0;display:flex;flex-direction:column;align-items:center;position:sticky;top:20px}
+.board{background:white;box-shadow:0 0 0 1px #0001,0 3px 4px #00000005,0 10px 30px #2525200e;position:relative;width:var(--poster-width);aspect-ratio:3/4}
 #poster{display:block;width:100%;height:auto;aspect-ratio:3/4}
 #zones{position:absolute;inset:0}
 .zone,.textzone{position:absolute;display:block;padding:0;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
@@ -54,17 +54,22 @@ section+section{border-top:1px solid var(--edge)}
 #batch.over{outline:1.5px dashed var(--soft)}
 #total{color:var(--soft);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
 #undo{font-size:13px;min-height:46px;padding:0 12px}
-#shareX{margin-top:10px;width:100%;min-height:45px}
-#shareX svg{width:15px;height:15px}
-.xNote{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:7px}
-#xHint{line-height:1.45;text-align:center;font-size:12px}
-#xOther{flex:none;min-height:32px;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+#shareMenu{width:var(--poster-width);min-height:48px;margin-top:12px;font-size:15px;gap:9px}
+#shareMenu svg{width:19px;height:19px}
+#shareDialog{padding:10px 20px 14px}
+#shareDialog .row{margin:0 4px 4px}
+#shareDialog .cancel,#qqLinkDialog .cancel{min-width:44px;justify-content:flex-end}
+.shareOption{width:100%;padding:14px 6px;gap:16px;justify-content:flex-start;text-align:left;white-space:normal;font-size:15px;line-height:1.4}
+.shareOption+.shareOption{border-top:1px solid var(--edge)}
+.shareOption>svg{width:21px;height:21px}
+.shareOption small{display:block;font-size:12.5px;font-weight:400;margin-top:2px;color:var(--soft)}
+.shareOption::after{content:'';flex:none;width:7px;height:7px;transform:rotate(45deg);margin:0 5px 0 auto;border:solid #999;border-width:1.5px 1.5px 0 0}
+#qqLink{margin-top:12px;width:100%}
 #xCompose{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600}
 #xCompose:focus-visible{outline:2px solid #405377;outline-offset:3px}
 #xPoster{display:block;max-width:100%;width:auto;height:auto;max-height:46vh;max-height:46dvh;margin:8px auto 14px;box-shadow:0 0 0 1px var(--line);-webkit-touch-callout:default;user-select:auto}
 #xInstructions{font-size:14px;line-height:1.55}
 #xDialog .pair>*{padding:0 6px;min-width:0;font-size:13.5px}
-@media(pointer:coarse){#xOther{min-height:42px}.xNote:has(#xOther:not([hidden])){margin:0 0 -9px}}
 @media(max-height:500px) and (orientation:landscape){#xPoster{max-height:30dvh}}
 .fields,.stack{display:grid;gap:12px;margin-top:14px}
 .fields{grid-template-columns:95px minmax(0,1fr)}
@@ -107,6 +112,7 @@ dialog p{margin-top:9px;line-height:1.5}
 #toast{position:fixed;max-width:calc(100vw - 30px);width:max-content;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#262628;color:#fff;box-shadow:0 6px 18px #0002;padding:10px 16px;border-radius:10px;z-index:8;display:flex;align-items:center;gap:16px;font-size:14px;pointer-events:none}
 #see{pointer-events:auto;text-decoration:underline;min-height:34px}
 @media(hover:hover){
+ .shareOption:hover{background:#f6f6f4}
  .zone:hover{box-shadow:inset 0 0 0 2px #0003}
  .textzone:hover{background:#51658114;box-shadow:inset 0 -1px #51658180}
  button.btn:hover:not(:disabled){border-color:#999}
@@ -129,8 +135,8 @@ dialog p{margin-top:9px;line-height:1.5}
  .actions{gap:7px}
  header .btn{min-height:42px;font-size:13px;padding:0 11px;gap:5px}
  main{grid-template-columns:minmax(0,1fr);gap:12px;max-width:620px;padding:16px 14px calc(24px + env(safe-area-inset-bottom,0px))}
- .studio{position:relative;top:0}
- .board{width:100%}
+ .studio{position:relative;top:0;--poster-width:100%}
+ #shareDialog{inset:auto 0 0;margin:0 auto;width:min(100%,520px);border-radius:20px 20px 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
  #help{font-size:12.5px;margin-top:12px}
  .panel{border-radius:13px}
  section{padding:17px 0}
@@ -200,7 +206,6 @@ dialog p{margin-top:9px;line-height:1.5}
   </nav>
   <div class="actions">
    <button class="btn" id="draft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7 3v6h9V3M7 21v-8h10v8"/></svg><span data-ui="save">保存草稿</span></button>
-   <button class="btn strong" id="export"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg><span data-ui="png">导出 PNG</span></button>
   </div>
 </div></header>
 <main>
@@ -211,6 +216,10 @@ dialog p{margin-top:9px;line-height:1.5}
    <div id="zones" role="group"></div>
   </div>
   <p id="help" data-ui="help">点相框添加或裁切照片，点文字直接修改。</p>
+  <button type="button" id="shareMenu" class="btn strong" aria-haspopup="dialog" aria-controls="shareDialog" aria-expanded="false">
+   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>
+   <span data-ui="share">分享</span>
+  </button>
  </div>
  <div class="side">
   <div class="panel">
@@ -219,8 +228,6 @@ dialog p{margin-top:9px;line-height:1.5}
      <button id="batch" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8m-3-10v6m-3-3h6M3 17l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8" r="1.5"/></svg><span id="batchName"></span><small id="total"></small></button>
      <button class="btn" id="undo" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2"/></svg><span data-ui="undo">撤销</span></button>
     </div>
-    <button id="shareX" type="button" class="btn strong" aria-describedby="xHint"><span id="xLabel">分享模板到 X</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-    <div class="xNote"><p id="xHint"></p><button type="button" id="xOther" data-ui="xWeb" hidden></button></div>
    </section>
    <details class="captions">
     <summary><span data-ui="list"></span></summary>
@@ -267,6 +274,26 @@ dialog p{margin-top:9px;line-height:1.5}
  <div class="row swapRow"><label for="swap" data-ui="swap"></label><select id="swap"></select></div>
  <div class="pair"><button class="btn cancel" data-ui="cancel"></button><button id="applyCrop" class="btn strong" data-ui="done"></button></div>
 </dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+ <div class="row"><h2 id="shareTitle" data-ui="share">分享</h2><button type="button" class="cancel" data-ui="close"></button></div>
+ <button type="button" class="shareOption" id="export" aria-labelledby="pngLabel" aria-describedby="pngHint">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+  <span><span id="pngLabel" data-ui="png">保存 PNG</span><small id="pngHint">2160 × 2880 px</small></span>
+ </button>
+ <button type="button" class="shareOption" id="shareX" aria-labelledby="xLabel" aria-describedby="xHint">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5L3 3Zm18 0-7.6 8.4M3 21l7.6-8.4"/></svg>
+  <span><span id="xLabel" data-ui="shareX">分享到 X</span><small id="xHint"></small></span>
+ </button>
+ <button type="button" class="shareOption" id="shareQQ" aria-labelledby="qqLabel" aria-describedby="qqHint">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 11.5c0 4.7-4.2 8.5-9.5 8.5a10.3 10.3 0 0 1-3.8-.7L3 21l1.3-4.5A8 8 0 0 1 2.5 11.5C2.5 6.8 6.7 3 12 3s9.5 3.8 9.5 8.5Z"/><path stroke-width="2.4" d="M8 11.5h0m4 0h0m4 0h0"/></svg>
+  <span><span id="qqLabel" data-ui="shareQQ">分享到 QQ</span><small id="qqHint"></small></span>
+ </button>
+</dialog>
+<dialog id="qqLinkDialog" aria-labelledby="qqLinkTitle">
+ <div class="row"><h2 id="qqLinkTitle" data-ui="shareQQ"></h2><button type="button" class="cancel" data-ui="close"></button></div>
+ <label for="qqLink" data-ui="qqLinkManual"></label>
+ <input id="qqLink" type="text" readonly>
+</dialog>
 <dialog id="xDialog" aria-labelledby="xTitle" aria-describedby="xInstructions">
  <div class="row"><h2 id="xTitle"></h2><button type="button" class="cancel" data-ui="close"></button></div>
  <img id="xPoster" alt="">
@@ -277,7 +304,7 @@ dialog p{margin-top:9px;line-height:1.5}
  <div class="row"><h2 id="pictureTitle">PNG</h2><button class="cancel" data-ui="close"></button></div>
  <img id="picture" alt="PNG">
  <p data-ui="mobileSave"></p>
- <div class="pair"><button class="btn" id="share" data-ui="share" hidden></button><button class="btn strong" id="download" data-ui="download"></button></div>
+ <div class="pair"><button class="btn" id="share" data-ui="systemShare" hidden></button><button class="btn strong" id="download" data-ui="download"></button></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite" hidden><span id="toastText"></span><button id="see" data-ui="previewFile" hidden></button></div>
 <input id="multi" type="file" accept="image/*" multiple hidden>
@@ -399,7 +426,8 @@ function paint(target=ctx,transparent=false){
 const proof=$('proof'),pg=proof.getContext('2d',{alpha:false,willReadFrequently:true});
 function showProof(){
  const w=Math.min(2160,Math.max(3,Math.round(poster.getBoundingClientRect().width*(window.devicePixelRatio||1))));
- if(proof.width!==w){proof.width=w;proof.height=Math.round(w*4/3)}
+ const h=Math.round(w*4/3);
+ if(proof.width!==w||proof.height!==h){proof.width=w;proof.height=h}
  pg.imageSmoothingEnabled=true;pg.imageSmoothingQuality='high';
  pg.drawImage(poster,0,0,proof.width,proof.height);
 }
@@ -411,7 +439,7 @@ const strings={
  brand:['年度 COS 总结','コスプレ総まとめ','Cosplay Recap'],
  lang:['语言','言語','Language'],
  save:['保存草稿','下書き保存','Save draft'],
- png:['导出 PNG','PNG 保存','Export PNG'],
+ png:['保存 PNG','PNG を保存','Save PNG'],
  local:['照片仅在本机处理','写真は端末内で処理','Photos stay on your device'],
  list:['九格标题','9 枚の見出し','Photo captions'],
  photos:['照片','写真','Photos'],
@@ -467,13 +495,22 @@ const strings={
  mobileSave:['长按图片保存，或使用下方按钮。','画像を長押しして保存するか、下のボタンを使ってください。','Touch and hold the image to save it, or use the buttons below.'],
  download:['下载 PNG','ダウンロード','Download PNG'],
  share:['分享','共有','Share'],
- xTemplate:['分享模板到 X','テンプレートをXでシェア','Share template on X'],
- xPoster:['分享海报到 X','ポスターをXでシェア','Share poster on X'],
- xTemplateHint:['预填年份和空白模板链接，不含昵称或照片。','年とテンプレートのリンクだけを投稿欄に入れます。','Prefills the year and a link to the blank template.'],
- xPhoneHint:['在系统分享菜单里选择 X。','共有メニューで X を選択してください。','Choose X in the share sheet.'],
- xCopyHint:['复制海报并打开 X，粘贴图片后发布。','画像をコピーして X を開きます。貼り付けてから投稿してください。','Copies your poster and opens X. Paste it before posting.'],
- xManualHint:['先保存海报，再到 X 添加图片。','画像を保存し、X で添付してください。','Save your poster, then attach it on X.'],
- xWeb:['网页版','ウェブ版','Use web'],
+ systemShare:['系统分享','共有メニュー','System share'],
+ shareX:['分享到 X','X でシェア','Share on X'],
+ shareQQ:['分享到 QQ','QQ でシェア','Share to QQ'],
+ xTemplateHint:['预填年份和空白模板链接','年とテンプレートのリンクを入力','Prefill the year and blank template link'],
+ xPhoneHint:['在系统分享菜单中选择 X','共有メニューで X を選択','Choose X in the share sheet'],
+ xCopyHint:['复制海报并打开 X，粘贴后发布','画像をコピーして X の投稿欄を開く','Copy your poster and open X to paste it'],
+ xManualHint:['先保存海报，再到 X 添加图片','画像を保存して X で添付','Save your poster and attach it on X'],
+ qqTemplateHint:['选择 QQ，分享空白模板链接','QQ を選んでテンプレートのリンクを送信','Choose QQ to share a blank template link'],
+ qqLinkHint:['复制空白模板链接，粘贴到 QQ','テンプレートのリンクをコピーして QQ に貼り付け','Copy a blank template link to paste in QQ'],
+ qqLinkCopied:['模板链接已复制，可粘贴到 QQ。','リンクをコピーしました。QQ に貼り付けてください。','Template link copied. Paste it into QQ.'],
+ qqLinkManual:['复制模板链接，粘贴到 QQ 聊天框。','リンクをコピーして QQ のチャットに貼り付けてください。','Copy the template link and paste it into a QQ chat.'],
+ qqPhoneHint:['在系统分享菜单中选择 QQ','共有メニューで QQ を選択','Choose QQ in the share sheet'],
+ qqCopyHint:['复制海报，粘贴到 QQ 聊天框','画像をコピーして QQ のチャットに貼り付け','Copy your poster to paste in a QQ chat'],
+ qqManualHint:['先保存海报，再到 QQ 发送','画像を保存して QQ で送信','Save your poster and send it in QQ'],
+ qqPaste:['打开 QQ，在聊天框中粘贴海报，确认后发送。','QQ のチャットに画像を貼り付け、内容を確認してから送信してください。','Open a QQ chat, paste the poster and review it before sending.'],
+ qqManual:['请先保存海报，再在 QQ 聊天中选择图片发送。','画像を保存してから、QQ のチャットで画像を選んで送信してください。','Save the poster, then attach it to your message in QQ.'],
  xSave:['保存海报','画像を保存','Save poster'],
  xOpen:['打开 X','X を開く','Open X'],
  xCopied:['海报已复制','画像をコピーしました','Poster copied'],
@@ -549,7 +586,7 @@ function refresh(){
  $('undo').disabled=!undoList.length;
  const n=items.filter(p=>p.img).length;
  $('batch').disabled=n===9;$('batchName').textContent=t(n===9?'full':'batch');$('total').textContent=n+' / 9';
- updateYear();paint();makeZones();updateX()
+ updateYear();paint();makeZones()
 }
 $all('[data-layout]').forEach(btn=>btn.onclick=()=>{
  if(loading||state.layout===btn.dataset.layout)return;
@@ -609,6 +646,7 @@ function showDialog(box){
  if(typeof box.showModal==='function')box.showModal();else box.setAttribute('open','')
 }
 function hideDialog(box){
+ if(box.id==='shareDialog')$('shareMenu').setAttribute('aria-expanded','false');
  if(typeof box.close==='function')box.close();else box.removeAttribute('open')
 }
 $all('.cancel').forEach(b=>b.onclick=()=>hideDialog(b.closest('dialog')));
@@ -821,7 +859,7 @@ function png(transparent=false){
   },'image/png')
  }catch{toast(t('fail'))}finally{if(transparent)paint()}
 }
-$('export').onclick=()=>png();$('frame').onclick=()=>png(true);
+$('frame').onclick=()=>png(true);
 $('draft').onclick=()=>{
  if(loading)return;
  const pack={state,items:items.map(({img,...p})=>({...p,src:img?.src||''}))};
@@ -830,24 +868,46 @@ $('draft').onclick=()=>{
  download(new Blob([doc],{type:'text/html;charset=utf-8'}),fileName()+'-'+t('draft')+'.html');
  toast(t('drafted'),3700)
 };
-// Only fixed text, a validated year and the public template URL may reach a Web Intent.
-// No third-party scripts, uploads or access to X accounts are needed.
-const xMode=()=>{
+const menu=$('shareDialog'),menuButton=$('shareMenu');
+const templateUrl=()=>'https://chiko-qwq.github.io/CosplaySummary/?lang='+state.layout;
+const mobileShare=()=>Boolean((appleTouch()||matchMedia('(pointer:coarse)').matches)&&navigator.share);
+function shareMode(){
  if(!items.some(p=>p.img))return 'template';
- if((appleTouch()||matchMedia('(pointer:coarse)').matches)&&navigator.share&&navigator.canShare)return 'phone';
+ if(mobileShare()&&navigator.canShare)return 'phone';
  if(window.ClipboardItem&&navigator.clipboard?.write)return 'copy';
  return 'manual'
-};
-function updateX(){
- const mode=xMode();
- $('xLabel').textContent=t(mode==='template'?'xTemplate':'xPoster');
- $('xHint').textContent=t({template:'xTemplateHint',phone:'xPhoneHint',copy:'xCopyHint',manual:'xManualHint'}[mode]);
- $('xOther').hidden=mode!=='phone'
 }
+menuButton.onclick=()=>{
+ if(loading)return;
+ const mode=shareMode();
+ $('xHint').textContent=t({template:'xTemplateHint',phone:'xPhoneHint',copy:'xCopyHint',manual:'xManualHint'}[mode]);
+ $('qqHint').textContent=t({template:mobileShare()?'qqTemplateHint':'qqLinkHint',phone:'qqPhoneHint',copy:'qqCopyHint',manual:'qqManualHint'}[mode]);
+ menuButton.setAttribute('aria-expanded','true');showDialog(menu)
+};
+menu.oncancel=()=>menuButton.setAttribute('aria-expanded','false');
+$('export').onclick=()=>{hideDialog(menu);png()};
+$('shareX').onclick=()=>{hideDialog(menu);sharePoster('X')};
+$('shareQQ').onclick=()=>{hideDialog(menu);sharePoster('QQ')};
+async function shareTemplateQQ(){
+ const url=templateUrl();
+ if(mobileShare()){
+  try{
+   const data={title:t('brand'),url};
+   if(!navigator.canShare||navigator.canShare(data)){await navigator.share(data);return}
+  }catch(e){if(e.name==='AbortError')return}
+ }
+ try{
+  await navigator.clipboard.writeText(url);toast(t('qqLinkCopied'),4500)
+ }catch{
+  $('qqLink').value=url;showDialog($('qqLinkDialog'));$('qqLink').focus();$('qqLink').select()
+ }
+}
+$('qqLink').onclick=e=>e.target.select();
+// The Web Intent only receives fixed text, a validated year and optionally the public template URL.
 function xIntent(template){
  const url=new URL('https://x.com/intent/tweet');
  url.searchParams.set('text',t(template?'xTemplateText':'xPostText',state.year));
- if(template)url.searchParams.set('url','https://chiko-qwq.github.io/CosplaySummary/?lang='+state.layout);
+ if(template)url.searchParams.set('url',templateUrl());
  url.searchParams.set('lang',state.layout==='zh'?'zh-cn':state.layout);
  return url.href
 }
@@ -857,7 +917,7 @@ function openXIntent(href){
  document.body.appendChild(a);a.click();a.remove()
 }
 // Encoding synchronously keeps the share call inside the tap on mobile Safari.
-function xJpeg(){
+function posterJpeg(){
  let data=poster.toDataURL('image/jpeg',.92);
  if(data.length>6200000)data=poster.toDataURL('image/jpeg',.82);
  if(!data.startsWith('data:image/jpeg;base64,'))throw new Error('JPEG unavailable');
@@ -865,37 +925,42 @@ function xJpeg(){
  for(let n=0;n<bytes.length;n++)arr[n]=bytes.charCodeAt(n);
  return new File([arr],fileName()+'.jpg',{type:'image/jpeg'})
 }
-let xFile=null,xUrl=null;
-function xFallback(image,href,copied){
- xFile=image;xUrl=URL.createObjectURL(image);
- $('xPoster').src=xUrl;$('xPoster').alt=t('preview');$('xCompose').href=href;
- $('xTitle').textContent=t(copied?'xCopied':'xPoster');
- $('xInstructions').textContent=t(copied?'xPaste':'xManual');
+let shareFile=null,shareUrl=null;
+function showSharePreview(image,href,copied){
+ shareFile=image;shareUrl=URL.createObjectURL(image);
+ $('xPoster').src=shareUrl;$('xPoster').alt=t('preview');
+ $('xCompose').hidden=!href;
+ if(href)$('xCompose').href=href;else $('xCompose').removeAttribute('href');
+ $('xTitle').textContent=t(copied?'xCopied':href?'shareX':'shareQQ');
+ $('xInstructions').textContent=t(href?(copied?'xPaste':'xManual'):(copied?'qqPaste':'qqManual'));
  showDialog($('xDialog'))
 }
-$('xSave').onclick=()=>{if(xFile)download(xFile,xFile.name)};
+$('xSave').onclick=()=>{if(shareFile)download(shareFile,shareFile.name)};
 $('xDialog').onclose=()=>{
  $('xPoster').removeAttribute('src');$('xCompose').removeAttribute('href');
- if(xUrl)URL.revokeObjectURL(xUrl);xUrl=null;xFile=null
+ if(shareUrl)URL.revokeObjectURL(shareUrl);shareUrl=null;shareFile=null
 };
-async function shareToX(webOnly=false){
- if(loading||$('shareX').disabled)return;
+async function sharePoster(network){
+ if(loading||menuButton.disabled)return;
  if(!validYear()){openText('year');return}
- const route=xMode(),intent=xIntent(route==='template');
- if(route==='template'){openXIntent(intent);return}
- $('shareX').disabled=true;$('xOther').disabled=true;
+ const route=shareMode(),intent=network==='X'?xIntent(route==='template'):null;
+ menuButton.disabled=true;
  try{
+  if(route==='template'){
+   if(intent)openXIntent(intent);else await shareTemplateQQ();
+   return
+  }
   // Render the current poster, never a previously exported file or a draft.
   paint();
-  if(route==='phone'&&!webOnly){
-   const image=xJpeg(),files=[image],payload={files,text:t('xPostText',state.year)};
+  if(route==='phone'){
+   const image=posterJpeg(),files=[image],payload=intent?{files,text:t('xPostText',state.year)}:{files};
    try{
-    const request=navigator.canShare(payload)?payload:navigator.canShare({files})?{files}:null;
+    const request=navigator.canShare(payload)?payload:intent&&navigator.canShare({files})?{files}:null;
     if(request){await navigator.share(request);return}
    }catch(error){
     if(error.name==='AbortError')return
    }
-   xFallback(image,intent,false);return
+   showSharePreview(image,intent,false);return
   }
   if(route==='copy'){
    // Pass a promise to ClipboardItem so the write starts during user activation.
@@ -908,16 +973,14 @@ async function shareToX(webOnly=false){
    }catch{}
    const blob=await data;
    if(!blob)throw new Error('PNG unavailable');
-   if(copied)openXIntent(intent);
-   xFallback(new File([blob],name+'.png',{type:'image/png'}),intent,copied);return
+   if(copied&&intent)openXIntent(intent);
+   showSharePreview(new File([blob],name+'.png',{type:'image/png'}),intent,copied);return
   }
-  xFallback(xJpeg(),intent,false)
+  showSharePreview(posterJpeg(),intent,false)
  }catch{toast(t('fail'))}finally{
-  $('shareX').disabled=false;$('xOther').disabled=false
+  menuButton.disabled=false
  }
 }
-$('shareX').onclick=()=>shareToX();
-$('xOther').onclick=()=>shareToX(true);
 async function restorePack(pack){
  if(!pack?.state||!Array.isArray(pack.items)||pack.items.length!==9||!languages.includes(pack.state.layout))throw Error('Draft');
  const data={...base},set=[];
