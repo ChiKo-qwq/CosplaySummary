@@ -54,6 +54,18 @@ section+section{border-top:1px solid var(--edge)}
 #batch.over{outline:1.5px dashed var(--soft)}
 #total{color:var(--soft);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
 #undo{font-size:13px;min-height:46px;padding:0 12px}
+#shareX{margin-top:10px;width:100%;min-height:45px}
+#shareX svg{width:15px;height:15px}
+.xNote{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:7px}
+#xHint{line-height:1.45;text-align:center;font-size:12px}
+#xOther{flex:none;min-height:32px;text-decoration:underline;text-underline-offset:3px;font-size:12px}
+#xCompose{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-weight:600}
+#xCompose:focus-visible{outline:2px solid #405377;outline-offset:3px}
+#xPoster{display:block;max-width:100%;width:auto;height:auto;max-height:46vh;max-height:46dvh;margin:8px auto 14px;box-shadow:0 0 0 1px var(--line);-webkit-touch-callout:default;user-select:auto}
+#xInstructions{font-size:14px;line-height:1.55}
+#xDialog .pair>*{padding:0 6px;min-width:0;font-size:13.5px}
+@media(pointer:coarse){#xOther{min-height:42px}.xNote:has(#xOther:not([hidden])){margin:0 0 -9px}}
+@media(max-height:500px) and (orientation:landscape){#xPoster{max-height:30dvh}}
 .fields,.stack{display:grid;gap:12px;margin-top:14px}
 .fields{grid-template-columns:95px minmax(0,1fr)}
 .stack{grid-template-columns:minmax(0,1fr)}
@@ -207,6 +219,8 @@ dialog p{margin-top:9px;line-height:1.5}
      <button id="batch" class="btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8m-3-10v6m-3-3h6M3 17l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8" r="1.5"/></svg><span id="batchName"></span><small id="total"></small></button>
      <button class="btn" id="undo" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2"/></svg><span data-ui="undo">撤销</span></button>
     </div>
+    <button id="shareX" type="button" class="btn strong" aria-describedby="xHint"><span id="xLabel">分享模板到 X</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    <div class="xNote"><p id="xHint"></p><button type="button" id="xOther" data-ui="xWeb" hidden></button></div>
    </section>
    <details class="captions">
     <summary><span data-ui="list"></span></summary>
@@ -252,6 +266,12 @@ dialog p{margin-top:9px;line-height:1.5}
  <div class="mini"><button id="rotate" data-ui="rotate"></button><button id="reset" data-ui="reset"></button><button id="remove" class="danger" data-ui="remove"></button></div>
  <div class="row swapRow"><label for="swap" data-ui="swap"></label><select id="swap"></select></div>
  <div class="pair"><button class="btn cancel" data-ui="cancel"></button><button id="applyCrop" class="btn strong" data-ui="done"></button></div>
+</dialog>
+<dialog id="xDialog" aria-labelledby="xTitle" aria-describedby="xInstructions">
+ <div class="row"><h2 id="xTitle"></h2><button type="button" class="cancel" data-ui="close"></button></div>
+ <img id="xPoster" alt="">
+ <p id="xInstructions"></p>
+ <div class="pair"><button type="button" class="btn" id="xSave" data-ui="xSave"></button><a class="btn strong" id="xCompose" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-ui="xOpen"></a></div>
 </dialog>
 <dialog id="pictureDialog" aria-labelledby="pictureTitle">
  <div class="row"><h2 id="pictureTitle">PNG</h2><button class="cancel" data-ui="close"></button></div>
@@ -447,6 +467,20 @@ const strings={
  mobileSave:['长按图片保存，或使用下方按钮。','画像を長押しして保存するか、下のボタンを使ってください。','Touch and hold the image to save it, or use the buttons below.'],
  download:['下载 PNG','ダウンロード','Download PNG'],
  share:['分享','共有','Share'],
+ xTemplate:['分享模板到 X','テンプレートをXでシェア','Share template on X'],
+ xPoster:['分享海报到 X','ポスターをXでシェア','Share poster on X'],
+ xTemplateHint:['预填年份和空白模板链接，不含昵称或照片。','年とテンプレートのリンクだけを投稿欄に入れます。','Prefills the year and a link to the blank template.'],
+ xPhoneHint:['在系统分享菜单里选择 X。','共有メニューで X を選択してください。','Choose X in the share sheet.'],
+ xCopyHint:['复制海报并打开 X，粘贴图片后发布。','画像をコピーして X を開きます。貼り付けてから投稿してください。','Copies your poster and opens X. Paste it before posting.'],
+ xManualHint:['先保存海报，再到 X 添加图片。','画像を保存し、X で添付してください。','Save your poster, then attach it on X.'],
+ xWeb:['网页版','ウェブ版','Use web'],
+ xSave:['保存海报','画像を保存','Save poster'],
+ xOpen:['打开 X','X を開く','Open X'],
+ xCopied:['海报已复制','画像をコピーしました','Poster copied'],
+ xPaste:['在 X 发帖框里粘贴海报，确认图片和文案后再发布。若未自动跳转，点击「打开 X」。','X の投稿欄に画像を貼り付け、内容を確認してください。画面が切り替わらない場合は「X を開く」を押してください。','Paste the poster into your post and review it before publishing. If the composer didn’t open, choose “Open X”.'],
+ xManual:['保存这张海报，再打开 X，在发帖框里添加图片并确认发布。','この画像を保存してから X を開き、投稿に添付して内容を確認してください。','Save this poster, open X and attach the image. Review your post before publishing.'],
+ xTemplateText:['用九张照片，做一张自己的 # 年度 COS 总结。','#年のコスプレを写真9枚で振り返ろう。','Make your # cosplay recap with nine photos.'],
+ xPostText:['我的 # 年度 COS 总结','#年のコスプレ総まとめ','My # cosplay recap'],
  close:['关闭','閉じる','Close'],
  reopen:['选择之前保存的 HTML 草稿','保存した HTML を選択','Choose a saved HTML draft']
 };
@@ -515,7 +549,7 @@ function refresh(){
  $('undo').disabled=!undoList.length;
  const n=items.filter(p=>p.img).length;
  $('batch').disabled=n===9;$('batchName').textContent=t(n===9?'full':'batch');$('total').textContent=n+' / 9';
- updateYear();paint();makeZones()
+ updateYear();paint();makeZones();updateX()
 }
 $all('[data-layout]').forEach(btn=>btn.onclick=()=>{
  if(loading||state.layout===btn.dataset.layout)return;
@@ -796,6 +830,94 @@ $('draft').onclick=()=>{
  download(new Blob([doc],{type:'text/html;charset=utf-8'}),fileName()+'-'+t('draft')+'.html');
  toast(t('drafted'),3700)
 };
+// Only fixed text, a validated year and the public template URL may reach a Web Intent.
+// No third-party scripts, uploads or access to X accounts are needed.
+const xMode=()=>{
+ if(!items.some(p=>p.img))return 'template';
+ if((appleTouch()||matchMedia('(pointer:coarse)').matches)&&navigator.share&&navigator.canShare)return 'phone';
+ if(window.ClipboardItem&&navigator.clipboard?.write)return 'copy';
+ return 'manual'
+};
+function updateX(){
+ const mode=xMode();
+ $('xLabel').textContent=t(mode==='template'?'xTemplate':'xPoster');
+ $('xHint').textContent=t({template:'xTemplateHint',phone:'xPhoneHint',copy:'xCopyHint',manual:'xManualHint'}[mode]);
+ $('xOther').hidden=mode!=='phone'
+}
+function xIntent(template){
+ const url=new URL('https://x.com/intent/tweet');
+ url.searchParams.set('text',t(template?'xTemplateText':'xPostText',state.year));
+ if(template)url.searchParams.set('url','https://chiko-qwq.github.io/CosplaySummary/?lang='+state.layout);
+ url.searchParams.set('lang',state.layout==='zh'?'zh-cn':state.layout);
+ return url.href
+}
+function openXIntent(href){
+ const a=document.createElement('a');
+ a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';a.href=href;
+ document.body.appendChild(a);a.click();a.remove()
+}
+// Encoding synchronously keeps the share call inside the tap on mobile Safari.
+function xJpeg(){
+ let data=poster.toDataURL('image/jpeg',.92);
+ if(data.length>6200000)data=poster.toDataURL('image/jpeg',.82);
+ if(!data.startsWith('data:image/jpeg;base64,'))throw new Error('JPEG unavailable');
+ const bytes=atob(data.slice(data.indexOf(',')+1)),arr=new Uint8Array(bytes.length);
+ for(let n=0;n<bytes.length;n++)arr[n]=bytes.charCodeAt(n);
+ return new File([arr],fileName()+'.jpg',{type:'image/jpeg'})
+}
+let xFile=null,xUrl=null;
+function xFallback(image,href,copied){
+ xFile=image;xUrl=URL.createObjectURL(image);
+ $('xPoster').src=xUrl;$('xPoster').alt=t('preview');$('xCompose').href=href;
+ $('xTitle').textContent=t(copied?'xCopied':'xPoster');
+ $('xInstructions').textContent=t(copied?'xPaste':'xManual');
+ showDialog($('xDialog'))
+}
+$('xSave').onclick=()=>{if(xFile)download(xFile,xFile.name)};
+$('xDialog').onclose=()=>{
+ $('xPoster').removeAttribute('src');$('xCompose').removeAttribute('href');
+ if(xUrl)URL.revokeObjectURL(xUrl);xUrl=null;xFile=null
+};
+async function shareToX(webOnly=false){
+ if(loading||$('shareX').disabled)return;
+ if(!validYear()){openText('year');return}
+ const route=xMode(),intent=xIntent(route==='template');
+ if(route==='template'){openXIntent(intent);return}
+ $('shareX').disabled=true;$('xOther').disabled=true;
+ try{
+  // Render the current poster, never a previously exported file or a draft.
+  paint();
+  if(route==='phone'&&!webOnly){
+   const image=xJpeg(),files=[image],payload={files,text:t('xPostText',state.year)};
+   try{
+    const request=navigator.canShare(payload)?payload:navigator.canShare({files})?{files}:null;
+    if(request){await navigator.share(request);return}
+   }catch(error){
+    if(error.name==='AbortError')return
+   }
+   xFallback(image,intent,false);return
+  }
+  if(route==='copy'){
+   // Pass a promise to ClipboardItem so the write starts during user activation.
+   let copied=false;
+   const name=fileName();
+   const data=new Promise(resolve=>poster.toBlob(resolve,'image/png'));
+   try{
+    await navigator.clipboard.write([new ClipboardItem({'image/png':data})]);
+    copied=true
+   }catch{}
+   const blob=await data;
+   if(!blob)throw new Error('PNG unavailable');
+   if(copied)openXIntent(intent);
+   xFallback(new File([blob],name+'.png',{type:'image/png'}),intent,copied);return
+  }
+  xFallback(xJpeg(),intent,false)
+ }catch{toast(t('fail'))}finally{
+  $('shareX').disabled=false;$('xOther').disabled=false
+ }
+}
+$('shareX').onclick=()=>shareToX();
+$('xOther').onclick=()=>shareToX(true);
 async function restorePack(pack){
  if(!pack?.state||!Array.isArray(pack.items)||pack.items.length!==9||!languages.includes(pack.state.layout))throw Error('Draft');
  const data={...base},set=[];

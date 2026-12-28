@@ -28,6 +28,15 @@ Choose **中文**, **日本語**, or **English** at the top of the editor. Your 
 
 To share the hosted editor in a specific language, add `?lang=zh` for Chinese, `?lang=ja` for Japanese, or `?lang=en` for English to the end of the site URL.
 
+## Share on X
+
+With no photos added, **Share template on X** opens a post with the year and a link to the blank template in your selected language. Add a photo to switch to **Share poster on X**.
+
+- **Phone** — Choose X in the share sheet. If X is missing, return to the editor, tap **Use web**, save your poster and attach it on X.
+- **Computer** — If your browser allows it, the editor copies your poster and opens X. Paste it with `Ctrl+V` or `⌘V`. If the clipboard or pop-up is blocked, use **Save poster** and **Open X**.
+
+Check the photos, name and text visible on the poster before you publish on X. The editor never posts automatically.
+
 ## Drafts and privacy
 
 Your browser processes photos locally. The editor doesn’t upload them. Choose **Save draft** before closing the page. To resume, choose **Open draft** and select the HTML file you saved.
