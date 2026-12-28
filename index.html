@@ -23,16 +23,22 @@ h1{font-size:19px;font-weight:740;letter-spacing:-.55px;line-height:1.25}
 h2,#textHead{color:var(--ink);font-size:16px;line-height:1.4;font-weight:680}
 p,.status{color:var(--soft);font-size:12.5px}
 header{background:white;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;min-height:74px;margin:auto;max-width:1450px;padding:0 4vw}
-.brand,.actions,nav,.row,.status,.slider,.toolbar,.pair,.mini{display:flex;align-items:center}
+.mast{display:grid;grid-template-columns:1fr auto 1fr auto;grid-template-areas:"brand count language save";align-items:center;gap:18px;min-height:74px;margin:auto;max-width:1450px;padding:0 4vw}
+.brand,.actions,nav,#photoCount,.row,.status,.slider,.toolbar,.pair,.mini{display:flex;align-items:center}
+.brand{grid-area:brand}
+.actions{grid-area:save}
 .brand{gap:11px;white-space:nowrap}
 .brand svg{width:32px;height:32px}
 .actions{justify-content:flex-end;gap:10px}
 .btn{background:white;padding:0 15px;border-radius:9px;border:1px solid #d7d7d4;min-height:42px;font-size:14px}
 .strong{background:var(--ink);color:white;border-color:var(--ink)}
-nav{padding:3px;background:#f0f0ee;border-radius:10px}
-nav button{height:34px;min-width:73px;font-size:13px;color:#696969;padding:0 12px;border-radius:7px;flex:1}
-nav button[aria-pressed=true]{background:white;color:#141414;box-shadow:0 1px 3px #0002}
+nav{grid-area:language;justify-self:end;gap:2px}
+nav button,#photoCount button{height:36px;font-size:13px;color:#696969;padding:0 10px;border-radius:7px}
+nav button[aria-pressed=true]{background:#f0f0ee;color:var(--ink)}
+#photoCount{grid-area:count;padding:3px;background:#f0f0ee;border-radius:10px}
+#photoCount button{flex:1;min-width:110px;gap:8px}
+#photoCount button[aria-pressed=true]{background:white;color:#141414;box-shadow:0 1px 3px #0002}
+#photoCount svg{width:15px;height:15px;fill:currentColor;stroke:none}
 main{display:grid;grid-template-columns:minmax(0,1fr) 355px;align-items:start;max-width:1240px;margin:0 auto;gap:clamp(26px,4vw,70px);padding:26px 4vw calc(30px + env(safe-area-inset-bottom,0px))}
 .studio{--poster-width:min(100%,max(380px,calc((100vh - 228px)*.75)),735px);min-width:0;display:flex;flex-direction:column;align-items:center;position:sticky;top:20px}
 .board{background:white;box-shadow:0 0 0 1px #0001,0 3px 4px #00000005,0 10px 30px #2525200e;position:relative;width:var(--poster-width);aspect-ratio:3/4}
@@ -98,7 +104,7 @@ dialog p{margin-top:9px;line-height:1.5}
 .pair{gap:10px;margin-top:18px}
 .pair>.btn{flex:1;min-height:45px}
 .danger,.warn{color:#ae2622}
-#crop{display:block;touch-action:none;cursor:move;width:min(100%,41vh);width:min(100%,41dvh);aspect-ratio:1;height:auto;margin:6px auto 12px;user-select:none;-webkit-user-select:none}
+#crop{display:block;touch-action:none;cursor:move;max-width:100%;max-height:41vh;max-height:41dvh;width:auto;height:auto;margin:6px auto 12px;user-select:none;-webkit-user-select:none}
 #cropDialog>p{text-align:center}
 .slider{gap:12px;margin:6px 0}
 #zoom{height:42px;flex:1;accent-color:var(--ink);touch-action:pan-y}
@@ -125,12 +131,14 @@ dialog p{margin-top:9px;line-height:1.5}
  :root{--pad:16px}
  .brand{gap:8px}
  h1{font-size:17px}
- nav button{min-width:65px;padding:0 9px}
+ nav button{padding:0 8px}
+ #photoCount button{min-width:103px}
 }
 @media(max-width:820px){
- .mast{display:flex;flex-wrap:wrap;justify-content:space-between;max-width:620px;padding:9px 14px 11px;gap:8px 4px}
- nav{order:3;width:100%}
- nav button{height:40px;font-size:14px}
+ .mast{grid-template-areas:"brand language" "count save";grid-template-columns:minmax(0,1fr) auto;max-width:620px;padding:7px 14px 12px;gap:6px 10px}
+ nav{grid-column:1/-1;justify-self:end}
+ nav button{height:40px;font-size:13px;padding:0 9px}
+ #photoCount button{min-width:0;height:39px;gap:6px;padding:0 6px}
  .brand svg{width:24px;height:24px}
  .actions{gap:7px}
  header .btn{min-height:42px;font-size:13px;padding:0 11px;gap:5px}
@@ -157,6 +165,9 @@ dialog p{margin-top:9px;line-height:1.5}
 }
 @media(max-width:369px){
  .mast{padding:8px 10px 9px}
+ nav button{font-size:12px;padding:0 6px}
+ #photoCount button{font-size:12px;gap:4px}
+ #photoCount svg{width:13px;height:13px}
  h1{font-size:15px}
  html[lang=ja] h1{font-size:13.5px;letter-spacing:-.8px}
  .actions{gap:5px}
@@ -173,7 +184,7 @@ dialog p{margin-top:9px;line-height:1.5}
  #cropDialog{width:min(92vw,690px);padding:10px 18px}
  #cropDialog[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,1fr);gap:4px 16px;align-items:center}
  #cropDialog>:not(canvas){grid-column:2;margin:0}
- #crop{grid-row:1/7;grid-column:1;width:min(100%,80dvh);margin:0}
+ #crop{grid-row:1/7;grid-column:1;max-height:80vh;max-height:80dvh;margin:auto}
  #cropDialog>p{display:none}
  #picture{max-height:34dvh}
 }
@@ -204,6 +215,16 @@ dialog p{margin-top:9px;line-height:1.5}
    <button lang="ja" data-layout="ja">日本語</button>
    <button lang="en" data-layout="en">English</button>
   </nav>
+  <div id="photoCount" role="group" aria-label="海报版式">
+   <button type="button" data-count="9">
+    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 1h5v5H1zM7.5 1h5v5h-5zM14 1h5v5h-5zM1 7.5h5v5H1zM7.5 7.5h5v5h-5zM14 7.5h5v5h-5zM1 14h5v5H1zM7.5 14h5v5h-5zM14 14h5v5h-5z"/></svg>
+    <span data-ui="nine">9 图完整版</span>
+   </button>
+   <button type="button" data-count="6">
+    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 1h5v8.25H1zM7.5 1h5v8.25h-5zM14 1h5v8.25h-5zM1 10.75h5V19H1zM7.5 10.75h5V19h-5zM14 10.75h5V19h-5z"/></svg>
+    <span data-ui="six">6 图简版</span>
+   </button>
+  </div>
   <div class="actions">
    <button class="btn" id="draft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7 3v6h9V3M7 21v-8h10v8"/></svg><span data-ui="save">保存草稿</span></button>
   </div>
@@ -230,7 +251,7 @@ dialog p{margin-top:9px;line-height:1.5}
     </div>
    </section>
    <details class="captions">
-    <summary><span data-ui="list"></span></summary>
+    <summary><span id="captionHeading"></span></summary>
     <div id="captionList"></div>
    </details>
    <section>
@@ -251,7 +272,7 @@ dialog p{margin-top:9px;line-height:1.5}
    <section class="files">
     <button id="openDraft"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2M3 19l3-8h16l-3 8a1 1 0 0 1-1 1H4Z"/></svg><span data-ui="openDraft">打开草稿</span></button>
     <button id="frame"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M7 11V7h4m2 0h4v4m0 2v4h-4m-2 0H7v-4"/></svg><span data-ui="frame">导出透明相框</span></button>
-    <p data-ui="draftInfo"></p>
+    <p id="draftInfo"></p>
    </section>
   </div>
   <div class="status"><span>2160 × 2880 px</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span data-ui="local"></span></span></div>
@@ -358,10 +379,15 @@ function textLine(str,x,y,fontsize,opts={}){
  C.scale(k,Math.max(k,.75));C.fillText(str,m.actualBoundingBoxLeft||0,(up-dn)/2);
  C.restore()
 }
-const hit=Array.from({length:9},(_,i)=>{
- const size=310,x=54+(i%3)*331,y=156+Math.floor(i/3)*369;
- return {x,y,w:size,h:size+53,px:x,py:y,pw:size,ph:size,capH:53}
-});
+// The same rectangles drive painting, touch targets, cropping and transparent exports.
+function grid(count,photoHeight,rowStep){
+ return Array.from({length:count},(_,i)=>{
+  const x=54+(i%3)*331,y=156+Math.floor(i/3)*rowStep;
+  return {x,y,w:310,px:x,py:y,pw:310,ph:photoHeight}
+ })
+}
+const grids={9:grid(9,310,369),6:grid(6,490,554)};
+const photoFrames=()=>grids[state.count];
 function header(){
  const jp=state.layout==='ja',en=state.layout==='en',f=face[state.layout];
  const yr=state.year||'20__';
@@ -413,7 +439,7 @@ function caption(b,str){
 function paint(target=ctx,transparent=false){
  C=target;C.setTransform(S,0,0,S,0,0);C.imageSmoothingQuality='high';
  C.fillStyle=paper;C.fillRect(0,0,W,H);
- header();hit.forEach((b,i)=>{
+ header();photoFrames().forEach((b,i)=>{
   if(transparent)C.clearRect(b.x,b.y,b.pw,b.ph);
   else if(items[i].img)photo(b,items[i]);
   else{C.fillStyle=blank;C.fillRect(b.x,b.y,b.pw,b.ph)}
@@ -438,14 +464,18 @@ function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})}
 const strings={
  brand:['年度 COS 总结','コスプレ総まとめ','Cosplay Recap'],
  lang:['语言','言語','Language'],
+ format:['海报版式','レイアウト','Poster layout'],
+ nine:['9 图完整版','9枚版','9 photos'],
+ six:['6 图简版','6枚版','6 photos'],
  save:['保存草稿','下書き保存','Save draft'],
  png:['保存 PNG','PNG を保存','Save PNG'],
  local:['照片仅在本机处理','写真は端末内で処理','Photos stay on your device'],
  list:['九格标题','9 枚の見出し','Photo captions'],
+ listSix:['六格标题','6 枚の見出し','Photo captions'],
  photos:['照片','写真','Photos'],
  batch:['批量添加照片','写真をまとめて追加','Add photos'],
- full:['九格已填满','9 枚追加しました','All 9 photos added'],
- help:['点相框添加或裁切照片，点文字直接修改。','写真をタップして追加・調整。文字もタップで編集できます。','Tap a square to add or crop a photo. Tap text to edit it.'],
+ full:['已添加 # 张','# 枚追加しました','All # photos added'],
+ help:['点相框添加或裁切照片，点文字直接修改。','写真をタップして追加・調整。文字もタップで編集できます。','Tap a frame to add or crop a photo. Tap text to edit it.'],
  undo:['撤销','元に戻す','Undo'],
  details:['海报信息','基本情報','Poster details'],
  year:['年份','年','Year'],
@@ -456,6 +486,7 @@ const strings={
  frame:['导出透明相框','透過フレームを保存','Export transparent frame'],
  openDraft:['打开草稿','下書きを開く','Open draft'],
  draftInfo:['关闭前请保存草稿，照片和文字会一起保存在本机。','編集を続けるには下書きを保存してください。写真も含まれます。','Save a draft before closing. It includes your photos and text.'],
+ hiddenInfo:['最后三格已隐藏，草稿仍会保存这三格。切回 9 图完整版即可查看。','下書きには非表示の最後の3枠も保存されます。9枚版で確認できます。','Drafts include the three hidden slots. Switch to 9 photos to see them.'],
  preview:['海报预览','プレビュー','Poster preview'],
  slot:['第 # 格','写真 #','Photo #'],
  add:['选择照片','写真を選ぶ','Choose photo'],
@@ -517,6 +548,7 @@ const strings={
  xPaste:['在 X 发帖框里粘贴海报，确认图片和文案后再发布。若未自动跳转，点击「打开 X」。','X の投稿欄に画像を貼り付け、内容を確認してください。画面が切り替わらない場合は「X を開く」を押してください。','Paste the poster into your post and review it before publishing. If the composer didn’t open, choose “Open X”.'],
  xManual:['保存这张海报，再打开 X，在发帖框里添加图片并确认发布。','この画像を保存してから X を開き、投稿に添付して内容を確認してください。','Save this poster, open X and attach the image. Review your post before publishing.'],
  xTemplateText:['用九张照片，做一张自己的 # 年度 COS 总结。','#年のコスプレを写真9枚で振り返ろう。','Make your # cosplay recap with nine photos.'],
+ xSixText:['用六张照片，做一张自己的 # 年度 COS 总结。','#年のコスプレを写真6枚で振り返ろう。','Make your # cosplay recap with six photos.'],
  xPostText:['我的 # 年度 COS 总结','#年のコスプレ総まとめ','My # cosplay recap'],
  close:['关闭','閉じる','Close'],
  reopen:['选择之前保存的 HTML 草稿','保存した HTML を選択','Choose a saved HTML draft']
@@ -528,10 +560,11 @@ $('stored').textContent='null';
 const shell='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const languages=['zh','ja','en'];
 const now=String(new Date().getFullYear());
-const queryLang=new URLSearchParams(location.search).get('lang')||location.hash.slice(1);
+const params=new URLSearchParams(location.search);
+const queryLang=params.get('lang')||location.hash.slice(1);
 const browserLang=(navigator.language||'zh').slice(0,2);
 const initial=languages.includes(queryLang)?queryLang:(languages.includes(browserLang)?browserLang:'en');
-const base={year:now,cn:'',layout:initial};
+const base={year:now,cn:'',layout:initial,count:params.get('photos')==='6'?6:9};
 for(const key of languages){
  const d=texts[key];
  Object.assign(base,{['title_'+key]:d.title,['future_'+key]:d.future,['roleLabel_'+key]:d.role,['wishLabel_'+key]:d.wish,['role_'+key]:'',['wish_'+key]:''});
@@ -543,7 +576,21 @@ const fields=['year','cn','role','wish'];
 const clamp=(v,lo=-1,hi=1)=>Math.min(hi,Math.max(lo,v));
 const onlyDigits=v=>v.normalize('NFKC').replace(/[^0-9]/g,'').slice(0,4);
 const undoList=[];
+// Keep the last three slots in drafts and undo history, but never include them in six-photo exports.
 let state={...base},items=Array.from({length:9},(_,i)=>blankSlot(i)),loading=false,editing='',timer;
+const visibleItems=()=>items.slice(0,state.count);
+const hasHiddenContent=()=>state.count===6&&items.slice(6).some((p,i)=>
+ p.img||languages.some(lang=>p.names[lang]!==texts[lang].labels[i+6]));
+function syncAddress(){
+ if(!/^https?:$/.test(location.protocol))return;
+ const url=new URL(location.href);
+ url.searchParams.set('lang',state.layout);
+ if(state.count===6)url.searchParams.set('photos','6');else url.searchParams.delete('photos');
+ if(url.href!==location.href){
+  // Some embedded browsers allow editing but prevent URL changes.
+  try{history.replaceState(history.state,'',url)}catch{}
+ }
+}
 function toast(message,ms=2600,preview=false){
  clearTimeout(timer);$('toastText').textContent=message;$('toast').hidden=false;$('see').hidden=!preview;
  if(ms)timer=setTimeout(()=>$('toast').hidden=true,ms)
@@ -573,21 +620,32 @@ function updateYear(){
  $('yearError').hidden=validYear();$('year').setAttribute('aria-invalid',String(!validYear()))
 }
 function refresh(){
- const lang=state.layout;
- document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.title=t('brand');
+ const lang=state.layout,count=state.count;
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+ document.title=t('brand')+(count===6?' · '+t('six'):'');
  $all('[data-ui]').forEach(el=>el.textContent=t(el.dataset.ui));
  $all('[data-layout]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.layout===lang)));
+ $all('[data-count]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.count)===count)));
+ $('photoCount').setAttribute('aria-label',t('format'));
+ $('captionHeading').textContent=t(count===6?'listSix':'list');
  $('language').setAttribute('aria-label',t('lang'));$('poster').setAttribute('aria-label',t('preview'));$('zones').setAttribute('aria-label',t('edit'));
  fields.forEach(k=>$(k).value=state[fieldKey(k)]);
  $('year').placeholder='YYYY';$('cn').placeholder=t('nameHint');$('role').placeholder=t('roleHint');$('wish').placeholder=t('wishHint');
  $('roleLabel').textContent=localValue('roleLabel')||texts[lang].role;
  $('wishLabel').textContent=localValue('wishLabel')||texts[lang].wish;
- $('draft').title=t('draftInfo');$('openDraft').title=t('reopen');$('crop').setAttribute('aria-label',t('cropHint'));
+ $('draftInfo').textContent=$('draft').title=t(hasHiddenContent()?'hiddenInfo':'draftInfo');
+ $('openDraft').title=t('reopen');$('crop').setAttribute('aria-label',t('cropHint'));
  $('undo').disabled=!undoList.length;
- const n=items.filter(p=>p.img).length;
- $('batch').disabled=n===9;$('batchName').textContent=t(n===9?'full':'batch');$('total').textContent=n+' / 9';
- updateYear();paint();makeZones()
+ const n=visibleItems().filter(p=>p.img).length;
+ $('batch').disabled=n===count;$('batchName').textContent=n===count?t('full',count):t('batch');$('total').textContent=n+' / '+count;
+ updateYear();paint();makeZones();syncAddress()
 }
+$all('[data-count]').forEach(btn=>btn.onclick=()=>{
+ const count=Number(btn.dataset.count);
+ if(loading||count===state.count)return;
+ commit();state.count=count;$('toast').hidden=true;refresh();
+ if(hasHiddenContent())toast(t('hiddenInfo'),4200)
+});
 $all('[data-layout]').forEach(btn=>btn.onclick=()=>{
  if(loading||state.layout===btn.dataset.layout)return;
  state.layout=btn.dataset.layout;editing='';$('toast').hidden=true;refresh()
@@ -622,7 +680,7 @@ function makeZones(){
  field('year',34,12,jp?235:202,121,t('year'));
  field('title',jp?269:236,12,jp?424:457,121,localValue('title')||t('title'));
  field('cn',696,12,346,121,t('nick'));
- hit.forEach((b,i)=>{
+ photoFrames().forEach((b,i)=>{
   const p=items[i],name=p.names[state.layout];
   const img=button(b.x,b.y,b.w,b.ph,'zone '+(p.img?'full':'empty'),t(p.img?'crop':'add')+' · '+(name||t('slot',i+1)),()=>p.img?openCrop(i):chooseOne(i));
   img.dataset.photo=i;enableDrop(img,i);
@@ -708,9 +766,11 @@ function showCrop(){
 }
 function openCrop(i){
  active=i;temp={...items[i]};points.clear();gesture=null;
+ const frame=photoFrames()[i];
+ crop.width=cropRect.pw=frame.pw*S;crop.height=cropRect.ph=frame.ph*S;
  $('cropHead').textContent=temp.names[state.layout]||t('crop');
  $('swap').replaceChildren(new Option(t('pickslot'),''));
- items.forEach((p,k)=>{if(k!==i)$('swap').append(new Option((k+1)+' · '+(p.names[state.layout]||t('slot',k+1)),String(k)))});
+ visibleItems().forEach((p,k)=>{if(k!==i)$('swap').append(new Option((k+1)+' · '+(p.names[state.layout]||t('slot',k+1)),String(k)))});
  showDialog(cropBox);showCrop()
 }
 function xy(e){
@@ -801,10 +861,10 @@ async function placeFiles(files,start){
  if(loading||!files.length||document.querySelector('dialog[open]'))return;
  const targets=[];
  if(start>=0)targets.push(start);
- for(let n=0;n<9;n++){
-  const i=(n+Math.max(0,start))%9;if(i!==start&&!items[i].img)targets.push(i)
+ for(let n=0;n<state.count;n++){
+  const i=(n+Math.max(0,start))%state.count;if(i!==start&&!items[i].img)targets.push(i)
  }
- if(!targets.length){toast(t('full'));return}
+ if(!targets.length){toast(t('full',state.count));return}
  busy(true);const snap=snapshot();let filled=0,bad=0;
  try{
   for(const file of files){
@@ -824,7 +884,7 @@ function download(file,name){
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
-const fileName=()=>state.year+({en:'-Cosplay-Recap',zh:'年度COS总结',ja:'年コスプレ総まとめ'})[state.layout];
+const fileName=()=>state.year+({en:'-Cosplay-Recap',zh:'年度COS总结',ja:'年コスプレ総まとめ'})[state.layout]+(state.count===6?'-6':'');
 let lastFile=null,pictureUrl=null;
 const appleTouch=()=>/iP(ad|hone|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function openPreview(){
@@ -869,10 +929,10 @@ $('draft').onclick=()=>{
  toast(t('drafted'),3700)
 };
 const menu=$('shareDialog'),menuButton=$('shareMenu');
-const templateUrl=()=>'https://chiko-qwq.github.io/CosplaySummary/?lang='+state.layout;
+const templateUrl=()=>'https://chiko-qwq.github.io/CosplaySummary/?lang='+state.layout+(state.count===6?'&photos=6':'');
 const mobileShare=()=>Boolean((appleTouch()||matchMedia('(pointer:coarse)').matches)&&navigator.share);
 function shareMode(){
- if(!items.some(p=>p.img))return 'template';
+ if(!visibleItems().some(p=>p.img))return 'template';
  if(mobileShare()&&navigator.canShare)return 'phone';
  if(window.ClipboardItem&&navigator.clipboard?.write)return 'copy';
  return 'manual'
@@ -906,7 +966,8 @@ $('qqLink').onclick=e=>e.target.select();
 // The Web Intent only receives fixed text, a validated year and optionally the public template URL.
 function xIntent(template){
  const url=new URL('https://x.com/intent/tweet');
- url.searchParams.set('text',t(template?'xTemplateText':'xPostText',state.year));
+ const templateKey=state.count===6?'xSixText':'xTemplateText';
+ url.searchParams.set('text',t(template?templateKey:'xPostText',state.year));
  if(template)url.searchParams.set('url',templateUrl());
  url.searchParams.set('lang',state.layout==='zh'?'zh-cn':state.layout);
  return url.href
@@ -985,8 +1046,10 @@ async function restorePack(pack){
  if(!pack?.state||!Array.isArray(pack.items)||pack.items.length!==9||!languages.includes(pack.state.layout))throw Error('Draft');
  const data={...base},set=[];
  for(const key of Object.keys(base)){
-  if(typeof pack.state[key]==='string')data[key]=pack.state[key].slice(0,80)
+  if(typeof base[key]==='string'&&typeof pack.state[key]==='string')data[key]=pack.state[key].slice(0,80)
  }
+ // Older drafts have no count and are always nine-photo posters, even at a six-photo URL.
+ data.count=pack.state.count===6?6:9;
  data.year=onlyDigits(data.year);
  for(let i=0;i<9;i++){
   const from=pack.items[i],p=blankSlot(i);
